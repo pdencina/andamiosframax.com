@@ -273,6 +273,38 @@
   .wa-btn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.2s infinite;z-index:-1}
   @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
 
+  /* ---------- pop-up cambio de marca ---------- */
+  .rb-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(9,29,51,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+  .rb-modal.open{display:flex}
+  .rb-modal.visible{opacity:1}
+  .rb-card{position:relative;width:min(540px,100%);max-height:calc(100vh - 2rem);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 50px 100px -30px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .rb-modal.visible .rb-card{transform:none}
+  .rb-close{position:absolute;top:.8rem;right:.8rem;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;transition:background .2s}
+  .rb-close:hover{background:rgba(255,255,255,.25)}
+  .rb-top{position:relative;height:190px;background:var(--navy);overflow:hidden;display:grid;place-items:center}
+  .rb-top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px}
+  .rb-top::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(rgba(31,111,197,.55),transparent 70%)}
+  .rb-logo{position:absolute;z-index:1;left:50%;top:50%;width:min(300px,78%);height:auto;transform:translate(-50%,-50%)}
+  .rb-old{animation:rbOut .7s 1.3s cubic-bezier(.6,0,.4,1) forwards}
+  .rb-new{opacity:0;transform:translate(-50%,-10%);animation:rbIn .8s 1.75s cubic-bezier(.2,.8,.2,1) forwards}
+  .rb-plank{position:absolute;z-index:2;left:0;top:50%;height:8px;width:100%;margin-top:-4px;background:var(--yellow);border-radius:8px;transform:scaleX(0);transform-origin:left;animation:rbSweep 1.1s 1.05s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes rbOut{to{opacity:0;transform:translate(-50%,-110%)}}
+  @keyframes rbIn{to{opacity:1;transform:translate(-50%,-50%)}}
+  @keyframes rbSweep{0%{transform:scaleX(0);transform-origin:left}45%{transform:scaleX(1);transform-origin:left}55%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+  .rb-body{padding:1.8rem 2rem 2rem;text-align:center}
+  .rb-body .eyebrow{justify-content:center}
+  .rb-body h2{font-size:clamp(1.45rem,4.6vw,1.85rem);font-weight:800;margin:.7rem 0 .8rem}
+  .rb-body h2 span{color:var(--blue)}
+  .rb-body p{color:var(--muted);font-size:.97rem;max-width:420px;margin:0 auto}
+  .rb-points{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.4rem 0 1.6rem}
+  .rb-points div{background:var(--sky-2);border:1px solid var(--line);border-radius:12px;padding:.8rem .5rem;font-size:.8rem;font-weight:700;line-height:1.3;color:var(--navy)}
+  .rb-points svg{display:block;width:22px;height:22px;margin:0 auto .4rem;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .rb-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+  .rb-actions .btn{flex:1 1 180px}
+  .btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-line:hover{border-color:var(--blue);color:var(--blue)}
+  @media (prefers-reduced-motion:reduce){.rb-old{display:none}.rb-new{opacity:1;transform:translate(-50%,-50%);animation:none}.rb-plank{display:none}}
+
   /* reveal */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
   .reveal.in{opacity:1;transform:none}
@@ -295,6 +327,11 @@
     .topbar .hide-md{display:none}
   }
   @media (max-width:640px){
+    .rb-top{height:150px}
+    .rb-body{padding:1.4rem 1.2rem 1.4rem}
+    .rb-points{grid-template-columns:1fr;gap:.45rem;margin:1.1rem 0 1.3rem}
+    .rb-points div{display:flex;align-items:center;gap:.6rem;text-align:left;padding:.65rem .9rem}
+    .rb-points svg{margin:0}
     .topbar{display:none}
     .nav{height:72px}
     .logo img{height:42px}
@@ -622,6 +659,32 @@
   </div>
 </footer>
 
+<!-- ================= POP-UP CAMBIO DE MARCA ================= -->
+<div class="rb-modal" id="rbModal" role="dialog" aria-modal="true" aria-labelledby="rbTitle" aria-describedby="rbText">
+  <div class="rb-card">
+    <button class="rb-close" type="button" aria-label="Cerrar aviso" data-rb-close>&times;</button>
+    <div class="rb-top" aria-hidden="true">
+      <img class="rb-logo rb-old" src="assets/logos/caracas/logo-horizontal-negativo.svg" alt="">
+      <span class="rb-plank"></span>
+      <img class="rb-logo rb-new" src="assets/logos/framax/logo-horizontal-negativo.svg" alt="">
+    </div>
+    <div class="rb-body">
+      <span class="eyebrow">Nueva marca</span>
+      <h2 id="rbTitle">Andamios Caracas ahora es <span>Andamios Framax</span></h2>
+      <p id="rbText">Cambiamos de nombre, no de compromiso. Somos el mismo equipo, con la misma calidad y experiencia desde 1990, ahora mejorando nuestros servicios para tu obra.</p>
+      <div class="rb-points">
+        <div><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Misma calidad certificada</div>
+        <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Mismo equipo y contacto</div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M14 7h7v7"/></svg>Servicios mejorados</div>
+      </div>
+      <div class="rb-actions">
+        <button class="btn btn-blue" type="button" data-rb-close>Entrar al sitio</button>
+        <a class="btn btn-line" href="#marca" data-rb-close>Conocer el cambio</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= WHATSAPP FLOAT ================= -->
 <div class="wa-float" id="waFloat">
   <div class="wa-bubble"><b>Andamios Framax</b>¡Hola! ¿Necesitas cotizar andamios? Escríbenos.</div>
@@ -729,8 +792,31 @@
     requestAnimationFrame(step);
   }), {threshold:.6});
   document.querySelectorAll("[data-count]").forEach(el => co.observe(el));
-  setTimeout(()=>document.getElementById("waFloat").classList.add("show"), 2500);
-  setTimeout(()=>document.getElementById("waFloat").classList.remove("show"), 11000);
+  /* ---- burbuja de WhatsApp (después del aviso de marca) ---- */
+  const waF = document.getElementById("waFloat");
+  const showWaBubble = () => { setTimeout(()=>waF.classList.add("show"), 2500); setTimeout(()=>waF.classList.remove("show"), 11000); };
+
+  /* ---- pop-up "Andamios Caracas ahora es Andamios Framax" (una vez por visita) ---- */
+  const rb = document.getElementById("rbModal");
+  let rbLastFocus = null;
+  function openRb(){
+    rbLastFocus = document.activeElement;
+    rb.classList.add("open"); document.body.style.overflow = "hidden";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>rb.classList.add("visible")));
+    rb.querySelector(".rb-actions .btn").focus({preventScroll:true});
+  }
+  function closeRb(){
+    if(!rb.classList.contains("open")) return;
+    rb.classList.remove("visible"); document.body.style.overflow = "";
+    try{ sessionStorage.setItem("rbSeen","1"); }catch(e){}
+    setTimeout(()=>rb.classList.remove("open"), 350);
+    if(rbLastFocus && rbLastFocus.focus) rbLastFocus.focus({preventScroll:true});
+    showWaBubble();
+  }
+  rb.addEventListener("click", e => { if(e.target === rb || e.target.closest("[data-rb-close]")) closeRb(); });
+  addEventListener("keydown", e => { if(e.key === "Escape") closeRb(); });
+  let rbSeen = false; try{ rbSeen = sessionStorage.getItem("rbSeen") === "1"; }catch(e){}
+  if(rbSeen || location.hash === "#sin-aviso") showWaBubble(); else setTimeout(openRb, 700);
 </script>
 </body>
 </html>
