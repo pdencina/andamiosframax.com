@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andamios Framax SpA (antes Andamios Caracas) · Soluciones de altura (Propuesta)</title>
+<meta name="description" content="Andamios Framax, antes Andamios Caracas. Venta, arriendo, montaje y desmontaje de andamios certificados en Santiago. Desde 1990.">
+<link rel="icon" type="image/svg+xml" href="assets/logos/framax/isotipo-app.svg">
+<meta name="theme-color" content="#0e2a47">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* paleta de marca Andamios Framax */
+    --blue:#1f6fc5; --blue-dark:#17589e; --blue-light:#8ec0f0; --sky:#eaf2fb; --sky-2:#f4f8fc;
+    --navy:#0e2a47; --navy-2:#143558; --navy-3:#091d33; --yellow:#f2b705;
+    --text:#14213d; --muted:#5b6b82; --line:#e2e8f1;
+    --wa:#25d366; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1200px,92%);margin:0 auto}
+  h1,h2,h3,h4{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+  /* la "tabla" amarilla del isotipo como acento */
+  .eyebrow::before{content:"";width:26px;height:4px;border-radius:4px;background:var(--yellow)}
+  section{position:relative}
+
+  /* ---------- proposal ribbon + topbar ---------- */
+  .ribbon{background:var(--blue);color:#fff;text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.4rem 1rem}
+  .topbar{background:var(--navy);color:#c9d5e8;font-size:.82rem}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:1rem}
+  .topbar .info{display:flex;gap:1.6rem}
+  .topbar a,.topbar span{display:flex;align-items:center;gap:.45rem}
+  .topbar a:hover{color:#fff}
+  .topbar svg{width:14px;height:14px;fill:var(--blue-light)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+  header.scrolled{box-shadow:0 10px 30px -18px rgba(14,42,71,.35)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:1.5rem}
+  .logo{display:flex;align-items:center;gap:1rem;flex:none}
+  .logo img{height:54px;width:auto}
+  .logo .was{border-left:1px solid var(--line);padding-left:1rem;font-size:.66rem;line-height:1.35;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .logo .was b{display:block;color:var(--navy);letter-spacing:.04em}
+  .menu{display:flex;gap:2rem;list-style:none}
+  .menu a{color:var(--text);font-size:.92rem;font-weight:600;position:relative;padding:.4rem 0;transition:color .2s}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--blue);transition:width .25s}
+  .menu a:hover{color:var(--blue)}.menu a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:.75rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-weight:700;font-size:.92rem;padding:.85rem 1.45rem;border-radius:10px;border:0;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s;font-family:inherit;white-space:nowrap}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 12px 28px -12px rgba(31,111,197,.8)}
+  .btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 28px -12px rgba(37,211,102,.8)}
+  .btn-wa:hover{transform:translateY(-2px);filter:brightness(.96)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.2)}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px}
+  .burger span{display:block;width:24px;height:2px;background:var(--navy);margin:5px auto}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--navy);color:#fff;overflow:hidden;padding:7rem 0 9rem}
+  .hero-bg{position:absolute;inset:0;background:url("assets/img/4-Home-Montaje1.jpg") center/cover;transform:scale(1.08);animation:slowzoom 22s ease-in-out infinite alternate}
+  @keyframes slowzoom{to{transform:scale(1.0)}}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(14,42,71,.96) 0%,rgba(14,42,71,.88) 42%,rgba(31,111,197,.55) 100%)}
+  .grid-lines{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,#000 0%,transparent 65%);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 65%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .85fr;gap:4rem;align-items:center}
+  .badge-pill{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:.4rem .9rem .4rem .45rem;border-radius:999px;font-size:.82rem;color:#dbe5f5;margin-bottom:1.6rem}
+  .badge-pill b{background:var(--yellow);color:var(--navy);border-radius:999px;padding:.15rem .65rem;font-size:.72rem;letter-spacing:.08em}
+  .hero h1{font-size:clamp(2.5rem,5.2vw,4.3rem);font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--blue-light);position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.1em;border-radius:99px;background:var(--yellow);transform-origin:left;transform:scaleX(0);animation:plank .9s .6s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes plank{to{transform:scaleX(1)}}
+  /* isotipo gigante que se "arma" pieza a pieza */
+  .hero-mark{position:absolute;z-index:1;right:-60px;top:28px;width:min(560px,60vw);height:auto;pointer-events:none}
+  .hero-mark line{stroke:rgba(255,255,255,.12);stroke-dasharray:1;stroke-dashoffset:1;animation:build 1s cubic-bezier(.6,0,.2,1) forwards}
+  .hero-mark line.plank{stroke:var(--yellow);opacity:.6}
+  @keyframes build{to{stroke-dashoffset:0}}
+  .hero p.lead{font-size:1.12rem;color:#c3d0e4;max-width:540px;margin:1.5rem 0 2.2rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem}
+  .hero-trust{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.6rem;color:#b2c1d8;font-size:.86rem}
+  .hero-trust span{display:flex;align-items:center;gap:.45rem}
+  .hero-trust svg{width:18px;height:18px;fill:none;stroke:var(--blue-light);stroke-width:2.6}
+
+  .quick-card{background:#fff;color:var(--text);border-radius:18px;padding:2.2rem;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);border-top:5px solid var(--blue)}
+  .quick-card h3{font-size:1.5rem;margin-bottom:.3rem}
+  .quick-card p{color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem}
+  .seg label{cursor:pointer}
+  .seg input{display:none}
+  .seg span{display:block;text-align:center;padding:.7rem .3rem;border-radius:10px;border:1.5px solid var(--line);font-size:.86rem;font-weight:600;color:var(--muted);transition:.2s}
+  .seg input:checked+span{background:var(--sky);border-color:var(--blue);color:var(--blue)}
+  .field{margin-bottom:.85rem}
+  .field label{display:block;font-size:.72rem;color:var(--muted);margin-bottom:.3rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .inp{width:100%;background:var(--sky-2);border:1.5px solid var(--line);color:var(--text);border-radius:10px;padding:.8rem .95rem;font:inherit;font-size:.95rem;outline:none;transition:border .2s, background .2s}
+  .inp:focus{border-color:var(--blue);background:#fff}
+  .quick-card .btn{width:100%;margin-top:.4rem}
+  .quick-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:.8rem}
+
+  /* ---------- stats ---------- */
+  .stats{position:relative;z-index:3;margin-top:-4.5rem}
+  .stats .box{background:#fff;border-radius:18px;box-shadow:0 30px 60px -30px rgba(14,42,71,.35);display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+  .stat{padding:2rem 1.8rem;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .num{font-family:Montserrat;font-weight:800;font-size:2.6rem;line-height:1;color:var(--blue)}
+  .stat .lbl{font-size:.86rem;color:var(--muted);margin-top:.45rem;font-weight:500}
+
+  /* ---------- nueva marca ---------- */
+  .rebrand .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:4.5rem;align-items:center}
+  .rebrand h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:.8rem 0 1.2rem;font-weight:800}
+  .rebrand h2 span{color:var(--blue)}
+  .rebrand .intro{color:var(--muted);margin-bottom:1.8rem;max-width:520px}
+  .same{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .same div{display:flex;gap:.7rem;align-items:center;font-size:.92rem;font-weight:600;background:var(--sky-2);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+  .same svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .evo{position:relative;border-radius:22px;padding:2.4rem 2.4rem 2rem;background:linear-gradient(160deg,#fff 0%,var(--sky) 100%);border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 80px -45px rgba(14,42,71,.45)}
+  .evo::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(31,111,197,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,111,197,.07) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(circle at 50% 60%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 60%,#000,transparent 75%)}
+  .evo > *{position:relative}
+  .evo-tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}
+  .evo-old{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .evo-old img{height:50px;width:auto;filter:grayscale(1);opacity:.55;transition:filter .5s, opacity .5s}
+  .evo:hover .evo-old img{filter:none;opacity:1}
+  .evo-arrow{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:1.2rem 0}
+  .evo-arrow i{display:block;width:2px;height:46px;background:repeating-linear-gradient(var(--blue) 0 6px,transparent 6px 11px);background-size:2px 11px;animation:flow 1s linear infinite}
+  @keyframes flow{to{background-position:0 11px}}
+  .evo-arrow b{width:12px;height:12px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);margin-top:-10px}
+  .evo-new{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .evo-new .evo-tag{color:var(--navy);background:var(--yellow);padding:.25rem .7rem;border-radius:99px}
+  .evo-new img{width:min(300px,100%);height:auto}
+  .palette{display:flex;justify-content:center;gap:.5rem;margin-top:1.6rem}
+  .palette span{display:flex;align-items:center;gap:.45rem;font-size:.7rem;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:.3rem .7rem .3rem .3rem}
+  .palette span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c)}
+
+  /* ---------- sections ---------- */
+  .block{padding:6.5rem 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3.2rem;flex-wrap:wrap}
+  .head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin-top:.8rem;max-width:640px;font-weight:800}
+  .head p{max-width:430px;color:var(--muted)}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .svc{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:transform .35s, box-shadow .35s;display:flex;flex-direction:column}
+  .svc:hover{transform:translateY(-8px);box-shadow:0 30px 60px -28px rgba(14,42,71,.35)}
+  .svc-img{height:210px;background-size:cover;background-position:center;position:relative;background-color:var(--sky)}
+  .svc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,42,71,.6),transparent 60%)}
+  .svc-ico{position:absolute;z-index:2;left:1.5rem;bottom:-26px;width:56px;height:56px;border-radius:14px;background:var(--blue);display:grid;place-items:center;box-shadow:0 12px 24px -10px rgba(31,111,197,.8)}
+  .svc-ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .svc-body{padding:2.6rem 1.8rem 1.8rem;display:flex;flex-direction:column;flex:1}
+  .svc h3{font-size:1.4rem;margin-bottom:.6rem}
+  .svc p{color:var(--muted);font-size:.95rem;flex:1}
+  .svc ul{list-style:none;margin:1.1rem 0 1.4rem;display:grid;gap:.45rem}
+  .svc li{font-size:.9rem;display:flex;gap:.55rem;align-items:center}
+  .svc li::before{content:"✓";color:var(--blue);font-weight:800;font-size:.85rem}
+  .link-arrow{font-weight:700;color:var(--blue);display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;transition:gap .2s}
+  .link-arrow:hover{gap:.7rem}
+
+  /* catalog */
+  .catalog{background:var(--sky-2)}
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+  .chip{background:#fff;border:1.5px solid var(--line);color:var(--muted);padding:.55rem 1.15rem;border-radius:999px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--blue);color:var(--blue)}
+  .chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .prod{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;display:flex;flex-direction:column;gap:.9rem;transition:border-color .25s, transform .25s, box-shadow .25s}
+  .prod:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(31,111,197,.55)}
+  .prod .ico{width:52px;height:52px;border-radius:12px;background:var(--sky);display:grid;place-items:center;transition:background .25s}
+  .prod:hover .ico{background:var(--blue)}
+  .prod .ico svg{width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+  .prod:hover .ico svg{stroke:#fff}
+  .prod h4{font-size:1.02rem;font-weight:700;line-height:1.25}
+  .prod small{color:var(--muted);font-size:.85rem;flex:1}
+  .prod .tags{display:flex;gap:.35rem;flex-wrap:wrap}
+  .prod .tag{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.22rem .55rem;border-radius:6px;background:var(--sky);color:var(--blue-dark)}
+  .prod button{background:none;border:0;color:var(--text);font:inherit;font-weight:700;font-size:.86rem;display:flex;align-items:center;gap:.45rem;cursor:pointer;padding:.7rem 0 0;border-top:1px solid var(--line);text-align:left}
+  .prod button svg{width:17px;height:17px;fill:var(--wa)}
+  .prod button:hover{color:var(--blue)}
+  .prod.hide{display:none}
+  .prod-cta{grid-column:span 3;flex-direction:row;align-items:center;justify-content:space-between;gap:2rem;background:linear-gradient(115deg,var(--navy) 0%,var(--blue) 100%);border:0;color:#fff;padding:2rem 2.2rem}
+  .prod-cta:hover{border:0;box-shadow:0 22px 40px -22px rgba(31,111,197,.8)}
+  .prod-cta h4{font-size:1.5rem;margin-bottom:.35rem}
+  .prod-cta small{color:#d1def3;font-size:.95rem}
+
+  /* why */
+  .why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .why-img{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--sky) url("assets/img/12.jpg") center/cover}
+  .why-img::before{content:"";position:absolute;left:-20px;top:-20px;width:140px;height:140px;background-image:radial-gradient(var(--blue) 2px,transparent 2px);background-size:16px 16px;opacity:.5}
+  .why-img .float{position:absolute;left:1.5rem;bottom:1.5rem;right:1.5rem;background:#fff;border-radius:14px;padding:1.2rem 1.4rem;display:flex;gap:1rem;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+  .why-img .float .seal{width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Montserrat;font-weight:800;font-size:.85rem;line-height:1.05;text-align:center;flex:none}
+  .why-img .float b{display:block;font-size:1rem}
+  .why-img .float span{color:var(--muted);font-size:.85rem}
+  .why h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:.8rem 0 1.2rem;font-weight:800}
+  .why .intro{color:var(--muted);margin-bottom:2.2rem}
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .feat div{background:var(--sky-2);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.3rem;border-left:4px solid var(--blue)}
+  .feat h4{font-size:1rem;margin-bottom:.3rem}
+  .feat p{font-size:.88rem;color:var(--muted)}
+
+  /* gallery */
+  .gallery{background:var(--sky-2)}
+  .masonry{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:.8rem}
+  .masonry a{border-radius:12px;overflow:hidden;position:relative;background:var(--sky)}
+  .masonry a:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .masonry a:nth-child(6){grid-row:span 2}
+  .masonry img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .masonry a:hover img{transform:scale(1.07)}
+  .masonry a::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(14,42,71,.7),transparent 55%);opacity:0;transition:.3s}
+  .masonry a::after{content:"Ampliar foto";position:absolute;z-index:2;left:1rem;bottom:1rem;color:#fff;font-weight:700;font-size:.85rem;opacity:0;transform:translateY(8px);transition:.3s}
+  .masonry a:hover::before,.masonry a:hover::after{opacity:1;transform:none}
+  .lightbox{position:fixed;inset:0;background:rgba(9,29,51,.94);z-index:200;display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-height:88vh;border-radius:10px}
+
+  /* coverage */
+  .coverage{background:var(--navy);color:#fff;overflow:hidden}
+  .coverage::before{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(rgba(31,111,197,.45),transparent 70%)}
+  .coverage::after{content:"";position:absolute;left:-90px;bottom:-120px;width:420px;height:420px;background:url("assets/logos/framax/isotipo-negativo.svg") center/contain no-repeat;opacity:.05;transform:rotate(-8deg);pointer-events:none}
+  .coverage .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+  .coverage .eyebrow{color:var(--blue-light)}
+  .coverage h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:.8rem 0 1.2rem;font-weight:800}
+  .coverage p{color:#b2c1d8}
+  .comunas{display:flex;flex-wrap:wrap;gap:.55rem;margin:2rem 0}
+  .comunas span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:.5rem 1rem;border-radius:999px;font-size:.9rem;display:flex;align-items:center;gap:.5rem;transition:.2s}
+  .comunas span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue-light);box-shadow:0 0 0 4px rgba(142,192,240,.25)}
+  .comunas span:hover{background:var(--blue);border-color:var(--blue)}
+  .map{border-radius:18px;overflow:hidden;border:4px solid rgba(255,255,255,.1);height:430px;background:var(--navy-2)}
+  .map iframe{width:100%;height:100%;border:0}
+
+  /* quote */
+  .quote .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+  .quote h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:.8rem 0 1.2rem;font-weight:800}
+  .quote .side p{color:var(--muted);margin-bottom:2rem}
+  .contact-list{display:grid;gap:1rem}
+  .contact-item{display:flex;gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;transition:.25s}
+  .contact-item:hover{border-color:var(--blue);transform:translateX(4px);box-shadow:0 14px 30px -20px rgba(31,111,197,.6)}
+  .contact-item .ci{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--sky)}
+  .contact-item .ci svg{width:22px;height:22px}
+  .contact-item small{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .contact-item b{font-size:1rem}
+  form.big{background:#fff;border:1px solid var(--line);border-radius:18px;padding:2.4rem;box-shadow:0 30px 60px -35px rgba(14,42,71,.35);border-top:5px solid var(--blue)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .lf{margin-bottom:1rem}
+  .lf label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem;color:var(--muted)}
+  .lf textarea{min-height:110px;resize:vertical}
+  .send{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem}
+  .send .btn{width:100%;padding:1rem}
+  .form-msg{margin-top:1rem;font-size:.88rem;color:#14823e;font-weight:600;display:none}
+
+  /* footer */
+  footer{background:var(--navy-3);color:#9fb0c9;padding:4.5rem 0 2rem;font-size:.9rem}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.08)}
+  footer h5{color:#fff;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+  footer ul{list-style:none;display:grid;gap:.55rem}
+  footer a:hover{color:#fff}
+  .foot-logo{display:inline-block;margin-bottom:1.2rem}
+  .foot-logo img{height:60px;width:auto}
+  .foot-was{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;font-size:.78rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.45rem .8rem .45rem .5rem}
+  .foot-was img{width:26px;height:26px}
+  .copy{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;font-size:.8rem}
+
+  /* whatsapp float */
+  .wa-float{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;gap:.8rem}
+  .wa-bubble{background:#fff;color:var(--text);padding:.75rem 1rem;border-radius:14px 14px 4px 14px;box-shadow:0 15px 40px -10px rgba(14,42,71,.4);font-size:.88rem;max-width:230px;opacity:0;transform:translateY(10px);transition:.4s;pointer-events:none;border:1px solid var(--line)}
+  .wa-bubble b{display:block;font-size:.8rem;color:#14823e}
+  .wa-float.show .wa-bubble{opacity:1;transform:none}
+  .wa-btn{width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px -6px rgba(37,211,102,.7);position:relative;transition:transform .2s}
+  .wa-btn:hover{transform:scale(1.08)}
+  .wa-btn svg{width:33px;height:33px;fill:#fff}
+  .wa-btn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.2s infinite;z-index:-1}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media (max-width:1280px){ .logo .was{display:none} }
+  @media (max-width:1024px){
+    .logo .was{display:block}
+    .menu{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:84px;left:0;right:0;background:#fff;padding:1.5rem 4%;gap:1rem;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(14,42,71,.3)}
+    .hero .wrap,.why .wrap,.coverage .wrap,.quote .wrap,.rebrand .wrap{grid-template-columns:1fr;gap:3rem}
+    .services{grid-template-columns:1fr 1fr}
+    .products{grid-template-columns:repeat(2,1fr)}
+    .prod-cta{grid-column:span 2}
+    .stats .box{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .foot{grid-template-columns:1fr 1fr}
+    .topbar .hide-md{display:none}
+  }
+  @media (max-width:640px){
+    .topbar{display:none}
+    .nav{height:72px}
+    .logo img{height:42px}
+    .logo .was{display:none}
+    .menu.open{top:72px}
+    .nav-cta .btn-blue{display:none}
+    .services,.products,.row,.send,.feat,.same{grid-template-columns:1fr}
+    .evo{padding:1.8rem 1.3rem}
+    .evo-old img{height:40px}
+    .palette{flex-wrap:wrap}
+    .hero-mark{width:300px;right:-110px;top:10px}
+    .prod-cta{grid-column:span 1;flex-direction:column;align-items:flex-start}
+    .masonry{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+    .block{padding:4.5rem 0}
+    .hero{padding:4rem 0 7rem}
+    .stat{padding:1.4rem 1.1rem}.stat .num{font-size:2rem}
+    .foot{grid-template-columns:1fr}
+    .wa-bubble{display:none}
+    form.big,.quick-card{padding:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon">Propuesta de rediseño · Andamios Framax SpA (antes Andamios Caracas)</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="info">
+      <a href="tel:+56994543613"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>+56 9 9454 3613</a>
+      <a href="mailto:f.munoz1606@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zm2 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></svg>f.munoz1606@gmail.com</a>
+    </div>
+    <span class="hide-md"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Pedro Aguirre Cerda 3878, Estación Central</span>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Andamios Framax - Inicio">
+      <img src="assets/logos/framax/logo-horizontal.svg" alt="Andamios Framax SpA · Soluciones de altura" width="206" height="54">
+      <span class="was">Antes<b>Andamios Caracas</b></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#cobertura">Cobertura</a></li>
+      <li><a href="#cotizar">Contacto</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-blue" href="#cotizar">Solicitar cotización</a>
+      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <svg class="hero-mark" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke-linecap="round">
+    <line pathLength="1" x1="22" y1="94" x2="22" y2="18" stroke-width="8.5" style="animation-delay:.2s"/>
+    <line pathLength="1" x1="78" y1="94" x2="78" y2="18" stroke-width="8.5" style="animation-delay:.35s"/>
+    <line pathLength="1" x1="22" y1="86" x2="78" y2="86" stroke-width="8.5" style="animation-delay:.6s"/>
+    <line pathLength="1" x1="22" y1="55" x2="78" y2="55" stroke-width="8.5" style="animation-delay:.75s"/>
+    <line pathLength="1" x1="22" y1="22" x2="78" y2="22" stroke-width="8.5" style="animation-delay:.9s"/>
+    <line pathLength="1" x1="22" y1="86" x2="78" y2="55" stroke-width="5.3" style="animation-delay:1.05s"/>
+    <line pathLength="1" x1="22" y1="22" x2="78" y2="55" stroke-width="5.3" style="animation-delay:1.2s"/>
+    <line pathLength="1" x1="12" y1="96" x2="32" y2="96" stroke-width="6" style="animation-delay:.1s"/>
+    <line pathLength="1" x1="68" y1="96" x2="88" y2="96" stroke-width="6" style="animation-delay:.1s"/>
+    <line pathLength="1" class="plank" x1="10" y1="8" x2="90" y2="8" stroke-width="9.8" style="animation-delay:1.5s"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="badge-pill reveal"><b>NUEVA MARCA</b> Andamios Caracas ahora es Andamios Framax</div>
+      <h1 class="reveal">Soluciones de altura con la <em>seguridad</em> que tu obra necesita</h1>
+      <p class="lead reveal">Andamios certificados, montaje profesional y despacho a domicilio. Más de 35 años acompañando a constructoras, empresas y particulares en sus proyectos.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-wa" href="#" data-wa="Hola Andamios Framax, quiero cotizar andamios."><svg viewBox="0 0 32 32"><use href="#wa-icon"/></svg>Cotizar por WhatsApp</a>
+        <a class="btn btn-ghost" href="#catalogo">Ver catálogo</a>
+      </div>
+      <div class="hero-trust reveal">
+        <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Desde 1990</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Certificación ISO 9001</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Manual de Andamios CChS</span>
+        <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Despacho a domicilio</span>
+      </div>
+    </div>
+
+    <form class="quick-card reveal" id="quickForm" onsubmit="return quickSend(event)">
+      <h3>Cotización rápida</h3>
+      <p>Completa 3 datos y te respondemos por WhatsApp.</p>
+      <div class="seg">
+        <label><input type="radio" name="qtipo" value="Arriendo" checked><span>Arriendo</span></label>
+        <label><input type="radio" name="qtipo" value="Venta"><span>Venta</span></label>
+        <label><input type="radio" name="qtipo" value="Montaje"><span>Montaje</span></label>
+      </div>
+      <div class="field"><label>¿Qué necesitas?</label>
+        <select class="inp" name="qprod">
+          <option>Andamios tradicionales</option><option>Andamios multidireccionales</option><option>Andamios europeos</option>
+          <option>Escaleras telescópicas / tijera</option><option>Alzaprimas</option><option>Accesorios (bases, ruedas, tablones)</option><option>No estoy seguro, necesito asesoría</option>
+        </select></div>
+      <div class="field"><label>Comuna de la obra</label>
+        <input class="inp" name="qcomuna" placeholder="Ej: Ñuñoa" required></div>
+      <button class="btn btn-wa" type="submit"><svg viewBox="0 0 32 32"><use href="#wa-icon"/></svg>Enviar por WhatsApp</button>
+      <div class="quick-note">Sin compromiso · Respuesta el mismo día hábil</div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="wrap">
+    <div class="box reveal">
+      <div class="stat"><div class="num" data-count="1990" data-plain>1990</div><div class="lbl">Año de fundación</div></div>
+      <div class="stat"><div class="num"><span data-count="35">35</span>+</div><div class="lbl">Años de experiencia</div></div>
+      <div class="stat"><div class="num"><span data-count="13">13</span></div><div class="lbl">Líneas de productos</div></div>
+      <div class="stat"><div class="num"><span data-count="9">9</span></div><div class="lbl">Comunas con despacho</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NUEVA MARCA ================= -->
+<section class="block rebrand" id="marca">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Nueva marca</span>
+      <h2>Andamios Caracas ahora es <span>Andamios Framax</span></h2>
+      <p class="intro">Renovamos nuestra imagen para seguir creciendo junto a ti. Cambia el nombre, pero no lo importante: el mismo equipo, la misma experiencia desde 1990 y el mismo compromiso con la seguridad en cada obra.</p>
+      <div class="same">
+        <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Mismo equipo técnico</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Mismo WhatsApp y teléfono</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Misma dirección en Est. Central</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Mismos equipos certificados</div>
+      </div>
+    </div>
+    <div class="evo reveal" aria-label="Evolución de marca: de Andamios Caracas a Andamios Framax">
+      <div class="evo-old">
+        <span class="evo-tag">Antes · desde 1990</span>
+        <img src="assets/logos/caracas/logo-horizontal.svg" alt="Logo anterior: Andamios Caracas">
+      </div>
+      <div class="evo-arrow" aria-hidden="true"><i></i><b></b></div>
+      <div class="evo-new">
+        <span class="evo-tag">Hoy</span>
+        <img src="assets/logos/framax/logo-vertical.svg" alt="Nuevo logo: Andamios Framax SpA">
+      </div>
+      <div class="palette" aria-hidden="true">
+        <span style="--c:#0e2a47">Azul noche</span><span style="--c:#1f6fc5">Azul Framax</span><span style="--c:#f2b705">Amarillo tablón</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="block" id="servicios">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Servicios</span><h2>Todo lo que tu obra necesita para trabajar en altura</h2></div>
+      <p>Desde un andamio para pintar una fachada hasta grandes estructuras para obras y eventos. Compra, arrienda o deja el montaje en nuestras manos.</p>
+    </div>
+    <div class="services">
+      <article class="svc reveal">
+        <div class="svc-img" style="background-image:url('assets/img/1-Nosotros.jpg')">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div></div>
+        <div class="svc-body">
+          <h3>Arriendo</h3>
+          <p>Arrienda por días, semanas o meses. Equipos revisados y listos para usar.</p>
+          <ul><li>Plazos flexibles</li><li>Despacho y retiro</li><li>Equipos certificados</li></ul>
+          <a class="link-arrow" href="#" data-wa="Hola, quiero cotizar ARRIENDO de andamios.">Cotizar arriendo →</a>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-img" style="background-image:url('assets/img/montajes-5.jpg')">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 7h18l-2 13H5z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></div></div>
+        <div class="svc-body">
+          <h3>Venta</h3>
+          <p>Andamios y accesorios de última generación con certificado de calidad.</p>
+          <ul><li>Tradicionales, multidireccionales y europeos</li><li>Accesorios y repuestos</li><li>Asesoría técnica</li></ul>
+          <a class="link-arrow" href="#" data-wa="Hola, quiero cotizar la COMPRA de andamios.">Cotizar compra →</a>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-img" style="background-image:url('assets/img/montajes-1.jpg')">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div></div>
+        <div class="svc-body">
+          <h3>Montaje y desmontaje</h3>
+          <p>Nuestro equipo técnico instala y retira la estructura cumpliendo toda la normativa vigente.</p>
+          <ul><li>Personal especializado</li><li>Protocolos de seguridad</li><li>Obras, fachadas y eventos</li></ul>
+          <a class="link-arrow" href="#" data-wa="Hola, necesito MONTAJE de andamios para mi obra.">Agendar montaje →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CATÁLOGO ================= -->
+<section class="block catalog" id="catalogo">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Catálogo</span><h2>Equipos disponibles</h2></div>
+      <p>Presiona “Cotizar” en cualquier producto y se abrirá WhatsApp con un mensaje listo para enviar.</p>
+    </div>
+    <div class="filters reveal">
+      <button class="chip active" data-f="all">Todos</button>
+      <button class="chip" data-f="andamio">Andamios</button>
+      <button class="chip" data-f="acc">Accesorios y servicios</button>
+      <button class="chip" data-f="esc">Escaleras y alzaprimas</button>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<!-- ================= NOSOTROS ================= -->
+<section class="block why" id="nosotros">
+  <div class="wrap">
+    <div class="why-img reveal">
+      <div class="float">
+        <div class="seal">ISO<br>9001</div>
+        <div><b>Calidad certificada</b><span>Todos nuestros productos cuentan con certificado de calidad.</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Nosotros</span>
+      <h2>Más de 35 años entregando soluciones de altura</h2>
+      <p class="intro">Desde 1990 nos especializamos en dar las soluciones de altura que requieren nuestros clientes. Nuestro equipo de profesionales y técnicos cuenta con la experiencia para que tu proyecto cumpla con la normativa exigida.</p>
+      <div class="feat">
+        <div><h4>Seguridad ante todo</h4><p>Respetamos los protocolos y el Manual de Andamios de la CChS.</p></div>
+        <div><h4>Equipos de última generación</h4><p>Productos modernos con altos estándares de seguridad.</p></div>
+        <div><h4>Atención a domicilio</h4><p>Llevamos y retiramos los equipos en tu obra.</p></div>
+        <div><h4>Atención directa</h4><p>Cotización rápida por WhatsApp, teléfono o correo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section class="block gallery" id="proyectos">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="eyebrow">Proyectos</span><h2>Montajes realizados</h2></div>
+      <p>Obras, torres, fachadas, eventos y estructuras especiales. Una muestra de nuestro trabajo.</p>
+    </div>
+    <div class="masonry reveal" id="masonry"></div>
+  </div>
+</section>
+
+<!-- ================= COBERTURA ================= -->
+<section class="block coverage" id="cobertura">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Cobertura</span>
+      <h2>Llegamos hasta tu obra</h2>
+      <p>Atención y despacho a domicilio en las siguientes comunas de Santiago. ¿Tu comuna no aparece? Escríbenos y lo coordinamos.</p>
+      <div class="comunas">
+        <span>Estación Central</span><span>Macul</span><span>Ñuñoa</span><span>San Miguel</span><span>San Joaquín</span><span>Lo Prado</span><span>Pudahuel</span><span>Quinta Normal</span><span>Cerrillos</span>
+      </div>
+      <p style="color:#fff"><b>Dirección:</b> Pedro Aguirre Cerda 3878, Estación Central</p>
+    </div>
+    <div class="map reveal">
+      <iframe loading="lazy" title="Ubicación Andamios Framax" src="https://maps.google.com/maps?q=Pedro%20Aguirre%20Cerda%203878%2C%20Estaci%C3%B3n%20Central%2C%20Santiago&z=15&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COTIZAR ================= -->
+<section class="block quote" id="cotizar">
+  <div class="wrap">
+    <div class="side reveal">
+      <span class="eyebrow">Contacto</span>
+      <h2>Solicita tu cotización</h2>
+      <p>Completa el formulario y elige cómo enviarlo: directo a nuestro WhatsApp o a nuestro correo. Te responderemos a la brevedad.</p>
+      <div class="contact-list">
+        <a class="contact-item" href="#" data-wa="Hola Andamios Framax, quiero hacer una consulta.">
+          <div class="ci" style="background:#e7f9ee"><svg viewBox="0 0 32 32" fill="#25d366"><use href="#wa-icon"/></svg></div>
+          <div><small>WhatsApp</small><b>+56 9 9454 3613</b></div></a>
+        <a class="contact-item" href="tel:+56994543613">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="#1f6fc5"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
+          <div><small>Teléfono</small><b>+56 9 9454 3613</b></div></a>
+        <a class="contact-item" href="mailto:f.munoz1606@gmail.com">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="#1f6fc5"><path d="M2 4h20v16H2zm2 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></svg></div>
+          <div><small>Correo</small><b>f.munoz1606@gmail.com</b></div></a>
+      </div>
+    </div>
+
+    <form class="big reveal" id="bigForm" onsubmit="return false">
+      <div class="row">
+        <div class="lf"><label>Nombre *</label><input class="inp" name="nombre" required placeholder="Tu nombre"></div>
+        <div class="lf"><label>Empresa</label><input class="inp" name="empresa" placeholder="Opcional"></div>
+      </div>
+      <div class="row">
+        <div class="lf"><label>Teléfono *</label><input class="inp" name="telefono" required placeholder="+56 9 ..."></div>
+        <div class="lf"><label>Email *</label><input class="inp" name="email" type="email" required placeholder="tu@correo.cl"></div>
+      </div>
+      <div class="row">
+        <div class="lf"><label>Servicio</label>
+          <select class="inp" name="servicio"><option>Arriendo</option><option>Venta</option><option>Montaje y desmontaje</option><option>Asesoría</option></select></div>
+        <div class="lf"><label>Comuna de la obra</label><input class="inp" name="comuna" placeholder="Ej: Macul"></div>
+      </div>
+      <div class="lf"><label>Detalle del proyecto</label><textarea class="inp" name="mensaje" placeholder="Ej: necesito andamios para pintar una fachada de 3 pisos, por 2 semanas..."></textarea></div>
+      <div class="send">
+        <button class="btn btn-wa" type="button" onclick="sendBig('wa')"><svg viewBox="0 0 32 32"><use href="#wa-icon"/></svg>Enviar por WhatsApp</button>
+        <button class="btn btn-blue" type="button" onclick="sendBig('mail')"><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zm2 2v.5l8 5 8-5V6zm16 2.8-8 5-8-5V18h16z"/></svg>Enviar por correo</button>
+      </div>
+      <div class="form-msg" id="formMsg">✓ ¡Listo! Abrimos tu aplicación para enviar la cotización.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="foot-logo"><img src="assets/logos/framax/logo-horizontal-negativo.svg" alt="Andamios Framax SpA"></a>
+        <p>Soluciones de altura desde 1990. Venta, arriendo, montaje y desmontaje de andamios certificados en Santiago.</p>
+        <div class="foot-was"><img src="assets/logos/caracas/isotipo-app.svg" alt="">Antes Andamios Caracas</div>
+      </div>
+      <div><h5>Servicios</h5><ul><li><a href="#servicios">Arriendo</a></li><li><a href="#servicios">Venta</a></li><li><a href="#servicios">Montaje</a></li><li><a href="#catalogo">Catálogo</a></li></ul></div>
+      <div><h5>Empresa</h5><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#nosotros">Certificación</a></li><li><a href="#cobertura">Cobertura</a></li></ul></div>
+      <div><h5>Contacto</h5><ul><li><a href="tel:+56994543613">+56 9 9454 3613</a></li><li><a href="mailto:f.munoz1606@gmail.com">f.munoz1606@gmail.com</a></li><li>Pedro Aguirre Cerda 3878,<br>Estación Central</li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Andamios Framax SpA (antes Andamios Caracas). Todos los derechos reservados.</span><span>Soluciones de altura desde 1990</span></div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLOAT ================= -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-bubble"><b>Andamios Framax</b>¡Hola! ¿Necesitas cotizar andamios? Escríbenos.</div>
+  <a class="wa-btn" href="#" data-wa="Hola Andamios Framax, vengo desde la página web y quiero cotizar." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 32 32"><use href="#wa-icon"/></svg></a>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img alt=""></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wa-icon" viewBox="0 0 32 32"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3zm0 23.7c-1.95 0-3.86-.52-5.53-1.52l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.67 10.67 0 0 1 5.33 16c0-5.9 4.8-10.7 10.71-10.7 5.9 0 10.67 4.8 10.67 10.7s-4.78 10.7-10.67 10.7zm5.87-8.01c-.32-.16-1.9-.94-2.2-1.04-.29-.11-.5-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.22-.18-.32-.02-.5.15-.66.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.73-.98-2.36-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.77.33 1.36.53 1.83.67.77.25 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/></symbol>
+</svg>
+
+<script>
+  const WA = "56994543613";
+  const MAIL = "f.munoz1606@gmail.com";
+  const IMG = "assets/img/";
+  const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-wa]");
+    if (a) { e.preventDefault(); window.open(waLink(a.dataset.wa), "_blank"); }
+  });
+  addEventListener("scroll", () => document.getElementById("top").classList.toggle("scrolled", scrollY > 60));
+
+  /* ---- catálogo ---- */
+  const I = {
+    frame:'<path d="M5 3v18M19 3v18M5 7h14M5 12h14M5 17h14M5 7l14 5M5 12l14 5"/>',
+    multi:'<path d="M4 3v18M12 3v18M20 3v18M4 8h16M4 16h16"/><circle cx="12" cy="8" r="1.6"/><circle cx="12" cy="16" r="1.6"/>',
+    euro:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M8 3v18"/>',
+    rail:'<path d="M3 20h18M5 20V8M19 20V8M5 8h14M5 13h14"/>',
+    width:'<path d="M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3M3 5v14M21 5v14"/>',
+    clamp:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3"/>',
+    tools:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    base:'<path d="M12 3v12M8 15h8M5 21h14M9 18h6"/>',
+    plank:'<rect x="2" y="9" width="20" height="6" rx="1"/><path d="M6 9v6M10 9v6M14 9v6M18 9v6"/>',
+    prop:'<path d="M12 2v20M9 2h6M9 22h6M10 10h4"/>',
+    wheel:'<circle cx="12" cy="15" r="5"/><circle cx="12" cy="15" r="1.5"/><path d="M12 2v8M8 5h8"/>',
+    ladder:'<path d="M7 2v20M17 2v20M7 6h10M7 10h10M7 14h10M7 18h10"/>',
+    scissor:'<path d="M5 22 12 2l7 20M8 14h8M9.5 9h5"/>'
+  };
+  const products = [
+    ["Andamios tradicionales","El clásico para fachadas, pintura y obras menores.","andamio","frame",["Venta","Arriendo"]],
+    ["Andamios multidireccionales","Sistema modular para estructuras complejas y grandes alturas.","andamio","multi",["Venta","Arriendo"]],
+    ["Andamios europeos","Montaje rápido, ideal para fachadas extensas.","andamio","euro",["Venta","Arriendo"]],
+    ["Andamios con barandas intermedias","Mayor protección perimetral para el trabajador.","andamio","rail",["Venta","Arriendo"]],
+    ["Andamios de 93 cm de ancho","Formato compacto para espacios reducidos.","andamio","width",["Venta","Arriendo"]],
+    ["Abrazaderas giratorias","Uniones firmes en cualquier ángulo.","acc","clamp",["Venta"]],
+    ["Montaje y desmontaje","Instalación profesional en tu obra.","acc","tools",["Servicio"]],
+    ["Bases niveladoras","Nivelan la estructura en terrenos irregulares.","acc","base",["Venta","Arriendo"]],
+    ["Tablones metálicos y de madera","Plataformas de trabajo seguras.","acc","plank",["Venta","Arriendo"]],
+    ["Alzaprimas (extensión 3,5 m)","Puntales de extensión para losas y moldajes.","esc","prop",["Venta","Arriendo"]],
+    ["Ruedas giratorias con freno","Convierten tu andamio en una torre móvil.","acc","wheel",["Venta","Arriendo"]],
+    ["Escaleras telescópicas (8 m)","Alcance extendido y fácil traslado.","esc","ladder",["Venta","Arriendo"]],
+    ["Escaleras tijera","Estables y prácticas para trabajos interiores.","esc","scissor",["Venta","Arriendo"]]
+  ];
+  document.getElementById("products").innerHTML = products.map(([n,d,c,i,t]) => `
+    <div class="prod reveal" data-c="${c}">
+      <div class="ico"><svg viewBox="0 0 24 24">${I[i]}</svg></div>
+      <h4>${n}</h4><small>${d}</small>
+      <div class="tags">${t.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+      <button data-wa="Hola Andamios Framax, quiero cotizar: ${n}."><svg viewBox="0 0 32 32"><use href="#wa-icon"/></svg>Cotizar este producto</button>
+    </div>`).join("") + `
+    <div class="prod prod-cta reveal">
+      <div><h4>¿No sabes qué andamio necesitas?</h4>
+      <small>Cuéntanos la altura, el tipo de trabajo y los días. Te recomendamos la solución más segura y conveniente.</small></div>
+      <a class="btn btn-wa" href="#" data-wa="Hola Andamios Framax, necesito asesoría para elegir el andamio adecuado."><svg viewBox="0 0 32 32"><use href="#wa-icon"/></svg>Solicitar asesoría</a>
+    </div>`;
+  document.querySelectorAll(".chip").forEach(ch => ch.onclick = () => {
+    document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active")); ch.classList.add("active");
+    document.querySelectorAll(".prod:not(.prod-cta)").forEach(p => p.classList.toggle("hide", ch.dataset.f!=="all" && p.dataset.c!==ch.dataset.f));
+    document.querySelector(".prod-cta").classList.toggle("hide", ch.dataset.f!=="all");
+  });
+
+  /* ---- galería ---- */
+  const pics = ["montajes-5","montajes-1","montajes-2","montajes-3","montajes-4","montajes-6","montajes-7","montajes-8","montajes-9","montajes-10"];
+  document.getElementById("masonry").innerHTML = pics.map(p=>`<a href="${IMG+p}.jpg"><img loading="lazy" src="${IMG+p}.jpg" alt="Montaje de andamios Andamios Framax"></a>`).join("");
+  const lb = document.getElementById("lightbox");
+  document.getElementById("masonry").addEventListener("click", e => {
+    const a = e.target.closest("a"); if(!a) return; e.preventDefault();
+    lb.querySelector("img").src = a.href; lb.classList.add("open");
+  });
+
+  /* ---- formularios ---- */
+  function quickSend(e){
+    e.preventDefault(); const f = e.target;
+    const msg = `Hola Andamios Framax, quiero cotizar:\n• Servicio: ${f.qtipo.value}\n• Producto: ${f.qprod.value}\n• Comuna: ${f.qcomuna.value}`;
+    window.open(waLink(msg), "_blank"); return false;
+  }
+  function sendBig(via){
+    const f = document.getElementById("bigForm");
+    if(!f.reportValidity()) return;
+    const d = Object.fromEntries(new FormData(f));
+    const body = `Nombre: ${d.nombre}\nEmpresa: ${d.empresa||"-"}\nTeléfono: ${d.telefono}\nEmail: ${d.email}\nServicio: ${d.servicio}\nComuna: ${d.comuna||"-"}\n\nDetalle:\n${d.mensaje||"-"}`;
+    if(via==="wa") window.open(waLink("Hola Andamios Framax, solicito cotización:\n\n"+body), "_blank");
+    else location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Cotización web - "+d.servicio+" - "+d.nombre)}&body=${encodeURIComponent(body)}`;
+    document.getElementById("formMsg").style.display="block";
+  }
+
+  /* ---- animaciones ---- */
+  const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach((el,i) => { el.style.transitionDelay = (i%4)*80+"ms"; io.observe(el); });
+  const co = new IntersectionObserver(es => es.forEach(en => {
+    if(!en.isIntersecting) return; co.unobserve(en.target);
+    const el = en.target, end = +el.dataset.count, start = el.hasAttribute("data-plain") ? 1950 : 0, t0 = performance.now();
+    const step = now => { const p = Math.min((now-t0)/1400,1); el.textContent = Math.round(start+(end-start)*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), {threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(el => co.observe(el));
+  setTimeout(()=>document.getElementById("waFloat").classList.add("show"), 2500);
+  setTimeout(()=>document.getElementById("waFloat").classList.remove("show"), 11000);
+</script>
+</body>
+</html>
