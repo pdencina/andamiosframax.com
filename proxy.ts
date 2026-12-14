@@ -1,71 +1,66 @@
-// Acceso con clave a la propuesta (Vercel Routing Middleware).
-// Sin la cookie de acceso, cualquier ruta muestra la pantalla de clave.
+import { NextResponse, type NextRequest } from 'next/server'
+
+// Acceso con clave mientras el sitio es una propuesta.
+// Con SITIO_PUBLICO=1 en Vercel, el sitio queda abierto para todos.
 // Los logos quedan libres porque los usa la propia pantalla de acceso.
 
 export const config = {
-  matcher: '/((?!assets/logos/).*)',
-};
-
-// SHA-256 de la clave en minúsculas (no se distingue mayúsculas de minúsculas).
-const CLAVE_SHA256 = '1b8d506ea28f2306eddece1562d1cb7d07dca2deca73e085ffc4b6d50baddbb9';
-const COOKIE = 'fx_acceso';
-const DIAS = 30;
-const RUTA_LOGIN = '/__acceso';
-const WHATSAPP = '56949616038';
-
-async function sha256(texto) {
-  const datos = new TextEncoder().encode(texto);
-  const hash = await crypto.subtle.digest('SHA-256', datos);
-  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  matcher: ['/((?!_next/static|_next/image|assets/logos/|favicon.ico).*)'],
 }
 
-const token = () => sha256(CLAVE_SHA256 + '|fx-acceso-v1');
+// SHA-256 de la clave en minúsculas (no distingue mayúsculas de minúsculas).
+// Se puede reemplazar con la variable ACCESO_CLAVE_SHA256.
+const CLAVE_SHA256_POR_DEFECTO = '1b8d506ea28f2306eddece1562d1cb7d07dca2deca73e085ffc4b6d50baddbb9'
+const COOKIE = 'fx_acceso'
+const DIAS = 30
+const RUTA_LOGIN = '/__acceso'
+const WHATSAPP = '56949616038'
 
-function leerCookie(request, nombre) {
-  const cabecera = request.headers.get('cookie') || '';
-  for (const parte of cabecera.split(';')) {
-    const [k, ...v] = parte.trim().split('=');
-    if (k === nombre) return v.join('=');
-  }
-  return null;
+async function sha256(texto: string) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto))
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-const seguir = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
+export async function proxy(request: NextRequest) {
+  if (process.env.SITIO_PUBLICO === '1') return NextResponse.next()
 
-export default async function middleware(request) {
-  const url = new URL(request.url);
+  const claveHash = process.env.ACCESO_CLAVE_SHA256 || CLAVE_SHA256_POR_DEFECTO
+  const token = await sha256(claveHash + '|fx-acceso-v1')
+  const { pathname } = request.nextUrl
 
-  if (url.pathname === RUTA_LOGIN && request.method === 'POST') {
-    let clave = '';
+  if (pathname === RUTA_LOGIN && request.method === 'POST') {
+    let clave = ''
     try {
-      const form = await request.formData();
-      clave = String(form.get('clave') || '').trim().toLowerCase();
-    } catch (e) {}
-
-    if (clave && (await sha256(clave)) === CLAVE_SHA256) {
-      return new Response(null, {
-        status: 303,
-        headers: {
-          Location: '/',
-          'Set-Cookie': `${COOKIE}=${await token()}; Path=/; Max-Age=${DIAS * 86400}; HttpOnly; Secure; SameSite=Lax`,
-          'Cache-Control': 'no-store',
-        },
-      });
+      const form = await request.formData()
+      clave = String(form.get('clave') || '').trim().toLowerCase()
+    } catch {}
+    if (clave && (await sha256(clave)) === claveHash) {
+      const res = NextResponse.redirect(new URL('/', request.url), 303)
+      res.cookies.set(COOKIE, token, {
+        path: '/',
+        maxAge: DIAS * 86400,
+        httpOnly: true,
+        secure: true,
+        sameSite: 'lax',
+      })
+      res.headers.set('Cache-Control', 'no-store')
+      return res
     }
-    return pantalla(true);
+    return pantalla(true)
   }
 
-  if (leerCookie(request, COOKIE) === (await token())) {
-    if (url.pathname === RUTA_LOGIN) {
-      return new Response(null, { status: 303, headers: { Location: '/' } });
-    }
-    return seguir();
+  if (request.cookies.get(COOKIE)?.value === token) {
+    if (pathname === RUTA_LOGIN) return NextResponse.redirect(new URL('/', request.url), 303)
+    return NextResponse.next()
   }
 
-  return pantalla(false);
+  if (pathname.startsWith('/api/')) {
+    return NextResponse.json({ ok: false, error: 'Acceso privado.' }, { status: 401 })
+  }
+  return pantalla(false)
 }
 
-function pantalla(error) {
+function pantalla(error: boolean) {
   const msg = encodeURIComponent(
     'Hola Pablo, quisiera la clave para ver la propuesta web de Andamios Framax.'
   );
