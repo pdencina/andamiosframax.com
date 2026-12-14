@@ -22,7 +22,7 @@ npm run dev
 | Variable | Para qué |
 | --- | --- |
 | `RESEND_API_KEY` | Envío de correos. |
-| `RESEND_FROM_EMAIL` | Remitente con el dominio verificado, por ejemplo `Andamios Framax <contacto@andamiosframax.cl>`. Sin dominio verificado, Resend solo entrega al correo de tu cuenta. |
+| `RESEND_FROM_EMAIL` | Remitente con el dominio verificado, por ejemplo `Andamios Framax <contacto@andamiosframax.com>`. Sin dominio verificado, Resend solo entrega al correo de tu cuenta. |
 | `CONTACT_TO_EMAIL` | Destino de las cotizaciones. Si está vacío, usa `f.munoz1606@gmail.com`. |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Respaldo de cotizaciones (opcional). Crear la tabla con `supabase/migrations/`. |
 | `NEXT_PUBLIC_SITE_URL` | URL pública final, para el SEO. |
@@ -31,7 +31,7 @@ npm run dev
 
 ## Lanzamiento
 
-1. Verificar el dominio de Framax en Resend y poner `RESEND_FROM_EMAIL`.
-2. Agregar el dominio nuevo y `andamioscaracas.cl` en Vercel → Domains, y dejar `andamioscaracas.cl` redirigiendo al principal.
+1. Verificar `andamiosframax.com` en Resend y poner `RESEND_FROM_EMAIL`.
+2. Agregar `andamiosframax.com` (principal), `www.andamiosframax.com` y `andamioscaracas.cl` en Vercel → Domains; `www` y `andamioscaracas.cl` redirigen (308) a `andamiosframax.com`.
 3. Poner `SITIO_PUBLICO=1` y `NEXT_PUBLIC_SITE_URL` con el dominio final, y volver a publicar.
 4. Dar de alta el sitio en Google Search Console y enviar el `sitemap.xml`.
