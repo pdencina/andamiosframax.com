@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-// Acceso con clave mientras el sitio es una propuesta.
+// Acceso con clave mientras el sitio no está publicado.
 // Con SITIO_PUBLICO=1 en Vercel, el sitio queda abierto para todos.
 // Los logos quedan libres porque los usa la propia pantalla de acceso.
 
@@ -62,7 +62,7 @@ export async function proxy(request: NextRequest) {
 
 function pantalla(error: boolean) {
   const msg = encodeURIComponent(
-    'Hola Pablo, quisiera la clave para ver la propuesta web de Andamios Framax.'
+    'Hola Pablo, quisiera la clave para ver el nuevo sitio web de Andamios Framax.'
   );
   const html = `<!DOCTYPE html>
 <html lang="es">
@@ -71,7 +71,7 @@ function pantalla(error: boolean) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0e2a47">
-<title>Acceso privado · Propuesta Andamios Framax</title>
+<title>Acceso privado · Andamios Framax</title>
 <link rel="icon" type="image/svg+xml" href="/assets/logos/framax/isotipo-app.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,8 +127,8 @@ function pantalla(error: boolean) {
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       Acceso privado
     </span>
-    <h1>Propuesta web confidencial</h1>
-    <p>Esta propuesta de sitio para Andamios Framax es privada. Ingresa la clave para verla.</p>
+    <h1>Nuevo sitio en preparación</h1>
+    <p>El nuevo sitio de Andamios Framax todavía no está publicado. Ingresa la clave para verlo.</p>
     <form method="post" action="${RUTA_LOGIN}">
       <label for="clave">Clave de acceso</label>
       <div class="field${error ? ' err' : ''}">
@@ -139,7 +139,7 @@ function pantalla(error: boolean) {
         </button>
       </div>
       ${error ? '<p class="error" id="err" role="alert">Clave incorrecta. Revísala e inténtalo de nuevo.</p>' : ''}
-      <button class="btn primary" type="submit">Ver propuesta</button>
+      <button class="btn primary" type="submit">Entrar</button>
     </form>
     <div class="sep">¿No tienes la clave?</div>
     <a class="btn wa" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">

@@ -7,7 +7,6 @@ import QuickForm from '@/components/QuickForm'
 import RebrandModal from '@/components/RebrandModal'
 import WaFloat from '@/components/WaFloat'
 import { CheckIcon, FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, PinIcon, WaIcon, WaSprite } from '@/components/icons'
-import { sitioPublico } from '@/lib/env'
 import { COMUNAS, SITE } from '@/lib/site'
 
 const HERO_LINES: [number, number, number, number, number, number, string?][] = [
@@ -22,10 +21,6 @@ export default function Home() {
   return (
     <>
       <WaSprite />
-      {!sitioPublico && (
-        <div className="ribbon">Propuesta de rediseño · Andamios Framax SpA (antes Andamios Caracas)</div>
-      )}
-
       <div className="topbar">
         <div className="wrap">
           <div className="info">

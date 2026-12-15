@@ -7,7 +7,7 @@ Sitio de Andamios Framax (antes Andamios Caracas). Hecho con Next.js 16, TypeScr
 - Presenta la nueva marca, con el aviso "Andamios Caracas ahora es Andamios Framax".
 - El formulario de cotización (`/api/cotizacion`) valida los datos, guarda un respaldo en Supabase y envía un aviso por correo a Francisco con Resend. Al responder ese correo, la respuesta le llega directo al cliente.
 - Tiene botones de WhatsApp con mensajes listos, un catálogo filtrable, una galería, el mapa y SEO básico (metadatos, datos estructurados `LocalBusiness`, `robots.txt` y `sitemap.xml`).
-- Mientras es propuesta, `proxy.ts` pide la clave de acceso y el sitio no se indexa en Google.
+- Mientras no está publicado, `proxy.ts` pide la clave de acceso y el sitio no se indexa en Google.
 
 ## Desarrollo
 
@@ -26,7 +26,7 @@ npm run dev
 | `CONTACT_TO_EMAIL` | Destino de las cotizaciones. Si está vacío, usa `f.munoz1606@gmail.com`. |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Respaldo de cotizaciones (opcional). Crear la tabla con `supabase/migrations/`. |
 | `NEXT_PUBLIC_SITE_URL` | URL pública final, para el SEO. |
-| `SITIO_PUBLICO` | Poner `1` al lanzar: quita la clave, la cinta de propuesta y el bloqueo de Google. |
+| `SITIO_PUBLICO` | Poner `1` al lanzar: quita la clave y el bloqueo de Google. |
 | `ACCESO_CLAVE_SHA256` | Opcional: hash SHA-256 (en minúsculas) de otra clave de acceso. |
 
 ## Lanzamiento
