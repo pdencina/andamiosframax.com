@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 // Acceso con clave mientras el sitio no está publicado.
-// Con SITIO_PUBLICO=1 en Vercel, el sitio queda abierto para todos.
+// El sitio está abierto para todos; con SITIO_PUBLICO=0 en Vercel vuelve a pedir clave.
 // Los logos quedan libres porque los usa la propia pantalla de acceso.
 
 export const config = {
@@ -22,7 +22,7 @@ async function sha256(texto: string) {
 }
 
 export async function proxy(request: NextRequest) {
-  if (process.env.SITIO_PUBLICO === '1') return NextResponse.next()
+  if (process.env.SITIO_PUBLICO !== '0') return NextResponse.next()
 
   const claveHash = process.env.ACCESO_CLAVE_SHA256 || CLAVE_SHA256_POR_DEFECTO
   const token = await sha256(claveHash + '|fx-acceso-v1')
