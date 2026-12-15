@@ -32,6 +32,6 @@ npm run dev
 ## Lanzamiento
 
 1. Verificar `andamiosframax.com` en Resend y poner `RESEND_FROM_EMAIL`.
-2. Agregar `andamiosframax.com` (principal), `www.andamiosframax.com` y `andamioscaracas.cl` en Vercel → Domains; `www` y `andamioscaracas.cl` redirigen (308) a `andamiosframax.com`.
+2. En Vercel → Domains, `www.andamiosframax.com` es el principal; `andamiosframax.com` y `andamioscaracas.cl` redirigen (308) a `www.andamiosframax.com`.
 3. Poner `SITIO_PUBLICO=1` y `NEXT_PUBLIC_SITE_URL` con el dominio final, y volver a publicar.
 4. Dar de alta el sitio en Google Search Console y enviar el `sitemap.xml`.
