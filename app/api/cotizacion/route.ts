@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { cotizacionSchema, erroresPorCampo } from '@/lib/cotizacion'
-import { correoConfigurado, enviarAvisoCotizacion } from '@/lib/correo'
+import { correoConfigurado, enviarAvisoCotizacion, enviarConfirmacionCliente } from '@/lib/correo'
 import { dbConfigurada, guardarCotizacion, marcarCorreo } from '@/lib/db'
 
 // Límite simple por IP para frenar abusos (por instancia del servidor).
@@ -73,6 +73,16 @@ export async function POST(request: NextRequest) {
 
   if (!correoOk && !id) {
     return NextResponse.json({ ok: false, error: 'No pudimos enviar tu solicitud.' }, { status: 502 })
+  }
+
+  // La solicitud quedó registrada: le confirmamos al cliente por correo.
+  // Si esta confirmación falla, la cotización igual se considera recibida.
+  if (correoConfigurado()) {
+    try {
+      await enviarConfirmacionCliente(c, id ?? undefined)
+    } catch (e) {
+      console.error('[cotizacion] No se pudo enviar la confirmación al cliente', e)
+    }
   }
   return NextResponse.json({ ok: true })
 }
