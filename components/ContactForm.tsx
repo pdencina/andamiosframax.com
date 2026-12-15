@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { MARCA_ESTIMACION } from '@/lib/calculadora'
+import { EVENTO_ESTIMACION, type DetalleEstimacion } from './Calculadora'
 import { cotizacionSchema, erroresPorCampo } from '@/lib/cotizacion'
 import { SERVICIOS_FORM, SITE, waLink } from '@/lib/site'
 import { MailIcon, WaIcon } from './icons'
@@ -18,6 +20,32 @@ function textoWhatsApp(d: Record<string, FormDataEntryValue>) {
 export default function ContactForm() {
   const [estado, setEstado] = useState<Estado>({ tipo: 'idle' })
   const [errores, setErrores] = useState<Record<string, string>>({})
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // La calculadora completa el servicio y el detalle del proyecto.
+  useEffect(() => {
+    function alRecibir(ev: Event) {
+      const { servicio, mensaje } = (ev as CustomEvent<DetalleEstimacion>).detail
+      const form = formRef.current
+      if (!form) return
+      const sel = form.elements.namedItem('servicio') as HTMLSelectElement | null
+      const area = form.elements.namedItem('mensaje') as HTMLTextAreaElement | null
+      if (sel) sel.value = servicio
+      if (area) {
+        const previo = area.value.trim()
+        const propio = previo.startsWith(MARCA_ESTIMACION) ? previo.split('\n\n').slice(1).join('\n\n').trim() : previo
+        area.value = propio ? `${mensaje}\n\n${propio}` : mensaje
+      }
+      setEstado({ tipo: 'idle' })
+      form.classList.remove('prefill')
+      void form.offsetWidth
+      form.classList.add('prefill')
+      const nombre = form.elements.namedItem('nombre') as HTMLInputElement | null
+      window.setTimeout(() => nombre?.focus({ preventScroll: true }), 600)
+    }
+    window.addEventListener(EVENTO_ESTIMACION, alRecibir)
+    return () => window.removeEventListener(EVENTO_ESTIMACION, alRecibir)
+  }, [])
 
   function validar(form: HTMLFormElement) {
     const datos = Object.fromEntries(new FormData(form))
@@ -73,7 +101,7 @@ export default function ContactForm() {
   const enviando = estado.tipo === 'enviando'
 
   return (
-    <form className="big reveal" id="bigForm" onSubmit={onSubmit} noValidate>
+    <form className="big reveal" id="bigForm" ref={formRef} onSubmit={onSubmit} noValidate>
       <div className="hp" aria-hidden="true">
         <label htmlFor="website">No completar</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />

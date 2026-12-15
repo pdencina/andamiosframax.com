@@ -1,3 +1,4 @@
+import Calculadora from '@/components/Calculadora'
 import Catalog from '@/components/Catalog'
 import ContactForm from '@/components/ContactForm'
 import Effects from '@/components/Effects'
@@ -165,6 +166,17 @@ export default function Home() {
               <p>Presiona “Cotizar” en cualquier producto y se abrirá WhatsApp con un mensaje listo para enviar.</p>
             </div>
             <Catalog />
+          </div>
+        </section>
+
+        {/* ================= CALCULADORA ================= */}
+        <section className="block calc-sec" id="calculadora">
+          <div className="wrap">
+            <div className="head reveal">
+              <div><span className="eyebrow">Calculadora</span><h2>¿Cuánto andamio necesitas?</h2></div>
+              <p>Mueve las medidas de tu fachada y te mostramos al instante una estimación de cuerpos de andamio y el sistema que te conviene.</p>
+            </div>
+            <Calculadora />
           </div>
         </section>
 

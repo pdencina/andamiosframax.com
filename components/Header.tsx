@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 const LINKS = [
   ['#servicios', 'Servicios'],
   ['#catalogo', 'Catálogo'],
+  ['#calculadora', 'Calculadora'],
   ['#nosotros', 'Nosotros'],
   ['#proyectos', 'Proyectos'],
   ['#cobertura', 'Cobertura'],
