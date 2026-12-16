@@ -18,12 +18,18 @@ h1,h2,h3,h4{font-family:var(--font-montserrat),Montserrat,Inter,sans-serif;lette
 section{position:relative}
 
 /* ---------- topbar ---------- */
-.topbar{background:var(--navy);color:#c9d5e8;font-size:.82rem}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:1rem}
-.topbar .info{display:flex;gap:1.6rem}
-.topbar a,.topbar span{display:flex;align-items:center;gap:.45rem}
-.topbar a:hover{color:#fff}
-.topbar svg{width:14px;height:14px;fill:var(--blue-light)}
+/* datos de contacto grandes: el público (maestros de obra) necesita leerlos de un vistazo */
+.topbar{background:var(--navy);color:#fff;border-bottom:3px solid var(--yellow)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:.7rem 0}
+.tb-item{display:flex;align-items:center;gap:.75rem;min-width:0;border-radius:12px;padding:.25rem .5rem .25rem .25rem;transition:background .2s}
+.tb-item:hover{background:rgba(255,255,255,.07)}
+.tb-ico{flex:none;width:42px;height:42px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.tb-tel .tb-ico{background:var(--yellow)}
+.tb-ico svg{width:20px;height:20px;fill:#fff}
+.tb-tel .tb-ico svg{fill:var(--navy)}
+.tb-item small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-light);line-height:1.2}
+.tb-item b{display:block;font-family:var(--font-montserrat),Montserrat,sans-serif;font-size:1.12rem;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-tel b{font-size:1.3rem;color:var(--yellow)}
 
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
@@ -310,7 +316,8 @@ footer a:hover{color:#fff}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .foot{grid-template-columns:1fr 1fr}
-  .topbar .hide-md{display:none}
+  .topbar .wrap{flex-wrap:wrap;justify-content:center;gap:.6rem 1.6rem}
+  .tb-item b{font-size:1rem}.tb-tel b{font-size:1.15rem}
 }
 @media (max-width:640px){
   .rb-top{height:150px}
@@ -318,7 +325,15 @@ footer a:hover{color:#fff}
   .rb-points{grid-template-columns:1fr;gap:.45rem;margin:1.1rem 0 1.3rem}
   .rb-points div{display:flex;align-items:center;gap:.6rem;text-align:left;padding:.65rem .9rem}
   .rb-points svg{margin:0}
-  .topbar{display:none}
+  .topbar .wrap{display:grid;grid-template-columns:1fr;gap:.35rem;padding:.6rem 0}
+  .tb-item{padding:.15rem}
+  .tb-ico{width:34px;height:34px}.tb-ico svg{width:17px;height:17px}
+  .tb-item small{display:none}
+  .tb-item b{font-size:.95rem;white-space:normal}
+  .tb-tel{justify-content:center;background:var(--yellow);color:var(--navy);border-radius:10px;padding:.45rem}
+  .tb-tel .tb-ico{background:var(--navy)}.tb-tel .tb-ico svg{fill:var(--yellow)}
+  .tb-tel b{color:var(--navy);font-size:1.25rem}
+  .tb-mail,.tb-dir{justify-content:center}
   .nav{height:72px}
   .logo img{height:42px}
   .logo .was{display:none}

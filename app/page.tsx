@@ -22,13 +22,20 @@ export default function Home() {
   return (
     <>
       <WaSprite />
-      <div className="topbar">
+      <div className="topbar" aria-label="Datos de contacto">
         <div className="wrap">
-          <div className="info">
-            <a href={SITE.telefonoHref}><PhoneIcon />{SITE.telefono}</a>
-            <a href={`mailto:${SITE.email}`}><MailIcon />{SITE.email}</a>
-          </div>
-          <span className="hide-md"><PinIcon />{SITE.direccion}</span>
+          <a className="tb-item tb-tel" href={SITE.telefonoHref}>
+            <span className="tb-ico"><PhoneIcon /></span>
+            <span><small>Llámanos</small><b>{SITE.telefono}</b></span>
+          </a>
+          <a className="tb-item tb-mail" href={`mailto:${SITE.email}`}>
+            <span className="tb-ico"><MailIcon /></span>
+            <span><small>Escríbenos</small><b>{SITE.email}</b></span>
+          </a>
+          <a className="tb-item tb-dir" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE.mapaQuery)}`} target="_blank" rel="noopener noreferrer">
+            <span className="tb-ico"><PinIcon /></span>
+            <span><small>Nueva dirección</small><b>{SITE.direccion}</b></span>
+          </a>
         </div>
       </div>
 
